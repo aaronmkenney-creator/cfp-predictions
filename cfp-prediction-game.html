@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFP Prediction Game</title>
+  <style>
+    :root { --navy: #102a43; --blue: #2f80ed; --gold: #f2c14e; --cream: #f7f4ed; --ink: #182b3a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: Arial, sans-serif; }
+    header { padding: 24px 7%; color: white; background: var(--navy); }
+    header a { color: var(--gold); font-weight: bold; text-decoration: none; }
+    main { max-width: 900px; margin: auto; padding: 55px 7%; }
+    .eyebrow { color: var(--blue); font-size: .75rem; font-weight: bold; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { margin: 40px 0 12px; font-size: clamp(3rem, 8vw, 6rem); }
+    .intro { max-width: 620px; color: #607385; font-size: 1.1rem; }
+    .game { margin-top: 35px; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 15px 40px #102a431c; }
+    .matchup { display: grid; grid-template-columns: 1fr 70px 1fr; gap: 12px; align-items: center; }
+    .team-button { padding: 22px 12px; border: 2px solid #d8e0e7; border-radius: 8px; color: var(--ink); background: #fff; cursor: pointer; font-size: 1.05rem; font-weight: bold; }
+    .team-button:hover, .team-button.selected { border-color: var(--blue); background: #eaf3ff; }
+    .versus { color: #8595a5; font-family: Georgia, serif; font-size: 1.3rem; text-align: center; }
+    #round { margin: 30px 0 0; color: var(--blue); font-weight: bold; }
+    #message { min-height: 30px; margin: 25px 0 0; color: #486175; }
+    .score { margin-top: 25px; padding: 20px; border-left: 5px solid var(--gold); background: #fff8df; }
+    .score strong { font-size: 2rem; }
+    .reset { margin-top: 20px; padding: 11px 18px; border: 0; border-radius: 5px; color: white; background: var(--navy); cursor: pointer; font-weight: bold; }
+    @media (max-width: 600px) { .matchup { grid-template-columns: 1fr; } .versus { padding: 0; } }
+  </style>
+</head>
+<body>
+  <header><a href="fromscratch.html">← Back to CFP Predictions</a></header>
+  <main>
+    <p class="eyebrow">Interactive game · Pick the winner</p>
+    <h1>CFP Prediction Game</h1>
+    <p class="intro">Choose the team you think wins each matchup. Survive three rounds to crown your predicted national champion.</p>
+    <section class="game" aria-live="polite">
+      <p id="round">Round 1 of 3</p>
+      <h2 id="question">Who advances?</h2>
+      <div class="matchup" id="matchup"></div>
+      <p id="message">Make your pick to begin.</p>
+      <div class="score">Playoff prediction score: <strong id="score">0</strong>/3</div>
+      <button class="reset" id="reset" type="button">Restart game</button>
+    </section>
+  </main>
+  <script>
+    const rounds = [
+      { teams: ['Ohio State', 'Oregon'], winner: 'Ohio State' },
+      { teams: ['Georgia', 'Texas'], winner: 'Georgia' },
+      { teams: ['Ohio State', 'Georgia'], winner: 'Georgia' }
+    ];
+    let round = 0, score = 0;
+    const matchup = document.querySelector('#matchup');
+    const message = document.querySelector('#message');
+    function render() {
+      if (round >= rounds.length) {
+        document.querySelector('#round').textContent = 'Final bracket complete';
+        document.querySelector('#question').textContent = score === 3 ? 'Perfect bracket!' : 'Your predicted champion is Georgia';
+        matchup.innerHTML = '<p>Georgia wins my current CFP forecast. Would your bracket look different?</p>';
+        message.textContent = `You got ${score} of 3 picks right.`;
+        return;
+      }
+      const game = rounds[round];
+      document.querySelector('#round').textContent = `Round ${round + 1} of 3`;
+      matchup.innerHTML = `<button class="team-button" data-team="${game.teams[0]}">${game.teams[0]}</button><span class="versus">VS</span><button class="team-button" data-team="${game.teams[1]}">${game.teams[1]}</button>`;
+      matchup.querySelectorAll('button').forEach(button => button.addEventListener('click', () => pick(button.dataset.team, game.winner)));
+    }
+    function pick(team, winner) {
+      document.querySelectorAll('.team-button').forEach(button => button.disabled = true);
+      if (team === winner) { score++; message.textContent = 'Correct pick! Your bracket survives this round.'; }
+      else message.textContent = `Upset alert! ${winner} advances in this forecast.`;
+      document.querySelector('#score').textContent = score;
+      round++;
+      setTimeout(render, 850);
+    }
+    document.querySelector('#reset').addEventListener('click', () => { round = 0; score = 0; document.querySelector('#score').textContent = score; message.textContent = 'Make your pick to begin.'; render(); });
+    render();
+  </script>
+</body>
+</html>
