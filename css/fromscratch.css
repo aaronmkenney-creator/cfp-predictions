@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #17365d;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+header a {
+  color: white;
+}
+
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 24px auto;
+}
+
+div {
+  background-color: white;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  margin: 0 auto;
+}
+
+iframe {
+  max-width: 100%;
+}
